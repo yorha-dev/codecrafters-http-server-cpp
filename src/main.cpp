@@ -62,14 +62,21 @@ void send_answer(int& c_fd, HTTP_Encap& answer){
 void handle_client(int client_fd){
   bool use_compress = false;
   bool end_conn = false;
+  bool stop_listen = false;
   std::string request;
   char buf[4096]; 
 
   while(request.find("\r\n\r\n") == std::string::npos){
     ssize_t request_size = read(client_fd, buf, 4096);
-    if(request_size <= 0) break;
 
-    request.append(buf, request_size);
+    if(request_size <= 0)
+      stop_listen = true;
+    else {
+      stop_listen = false;
+      request.append(buf, request_size);
+    }
+
+    if (stop_listen) break;    
   }
 
   if(!request.empty())

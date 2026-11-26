@@ -1,8 +1,6 @@
 #include "parser.hpp"
 #include <charconv>
 
-#include <iostream>
-
 std::string to_lower(std::string str){
   for(auto& ch : str)
     ch = std::tolower(static_cast<unsigned char>(ch));
